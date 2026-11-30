@@ -1,0 +1,1012 @@
+<!DOCTYPE html><html lang="es" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Dispensario de Musica IPUC Los Olivos 2027 — Canciones y Tonalidades por Culto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f3f4f8;--c:#fff;--c2:#eef0f6;--t:#10131c;--m:#677089;--b:#dde0ea;--a:#F59E0B}
+.dark{--bg:#070B14;--c:#0D1322;--c2:#121a2e;--t:#e8ecf6;--m:#8a94ae;--b:#1f2942}
+body{background:var(--bg);color:var(--t);font:15px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3,.hd{font-family:'Plus Jakarta Sans',sans-serif}.mono{font-family:'JetBrains Mono',monospace}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px}.sub{color:var(--m)}
+.btn,input,select{font:inherit;color:var(--t);background:var(--c2);border:1px solid var(--b);border-radius:10px;padding:7px 12px}.btn{cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.am{background:var(--a);border-color:var(--a);color:#1a1200}.btn.gr{background:#16a34a;border-color:#16a34a;color:#fff}.btn.in{background:#4f46e5;border-color:#4f46e5;color:#fff}.btn.sm{padding:3px 9px;font-size:13px}
+.seg button{padding:6px 11px;font-size:13px;font-weight:600;border-radius:8px}.seg button.on{background:var(--a);color:#1a1200}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--c2);border:1px solid var(--b)}.pill.live{color:#22c55e;border-color:#22c55e}.pill.sav{color:var(--a);border-color:var(--a)}
+.lab{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--m);text-transform:uppercase}
+.num{background:var(--a);color:#1a1200;border-radius:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.tk{border:1.5px solid var(--a);color:var(--a);font-weight:700}.tab{padding:10px 14px;font-weight:700;border-bottom:3px solid transparent;color:var(--m)}.tab.on{color:var(--a);border-color:var(--a)}
+.cc{min-width:210px;cursor:pointer;padding:12px}.cc.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+.vista .ed{display:none!important}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:99}
+.md{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.md>div{background:var(--bg);border:1px solid var(--b);border-radius:16px;padding:14px;width:100%;max-width:600px;max-height:88vh;overflow:auto}
+.x{opacity:.45}@media print{header,.noprint,.ed,.md,nav{display:none!important}.dark,:root{--bg:#fff;--c:#fff;--c2:#fff;--t:#000;--b:#bbb}}
+</style></head><body class="vista">
+<header class="noprint sticky top-0 z-20 border-b" style="background:var(--bg);border-color:var(--b)"><div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2">
+<div class="num" style="width:38px;height:38px">♪</div><div class="mr-auto"><h1 class="text-lg font-extrabold leading-tight">Dispensario de Musica IPUC Los Olivos 2027</h1><div class="sub text-xs">Canciones y Tonalidades por Culto</div></div>
+<label class="flex items-center gap-1 lab">Culto:<select id="hc" class="normal-case"></select></label>
+<div class="seg flex card p-1 gap-1" id="seg"><button data-a="nt" data-v="L">C, D, E</button><button data-a="nt" data-v="S">Do, Re, Mi</button><button data-a="nt" data-v="B">Ambos</button></div>
+<button class="btn" id="th" data-a="th" title="Tema claro/oscuro">☀/☾</button><span id="st" class="pill">Local</span><input id="who" placeholder="Tu nombre" size="11"><button class="btn" id="md" data-a="mode"></button></div></header>
+<div class="hidden print:block text-center font-extrabold text-xl p-2">Dispensario de Musica IPUC Los Olivos 2027</div>
+<main class="max-w-6xl mx-auto p-3" id="main"></main><footer class="max-w-6xl mx-auto p-3 text-center sub text-xs">Dispensario de Musica IPUC Los Olivos 2027</footer><div id="toast"></div>
+<div class="md" id="mp"><div><h2 class="font-bold text-lg mb-1">Modo Líder</h2><p class="sub mb-2">Ingresa el PIN numérico</p><div class="flex gap-2"><input id="pin" type="password" inputmode="numeric" maxlength="8" class="flex-1"><button class="btn am" data-a="pin">Entrar</button><button class="btn" data-a="x">Cancelar</button></div></div></div>
+<div class="md" id="mc"><div id="mcb"></div></div>
+<div class="md" id="ma" style="background:var(--bg);align-items:flex-start"><div style="max-width:900px;border:0;max-height:100vh;height:100%" id="mab"></div></div>
+<script type="module">
+// ================= CONFIGURACIÓN =================
+const firebaseConfig={apiKey:"PEGA_AQUI_TU_API_KEY",authDomain:"TU_PROYECTO.firebaseapp.com",projectId:"TU_PROYECTO",storageBucket:"TU_PROYECTO.appspot.com",messagingSenderId:"000000000000",appId:"1:000000000000:web:xxxxxxxx"};
+const PIN_LIDER="1234"; // <- cambia aquí el PIN del líder
+const MAX=2; // máximo de usos por canción en el mismo mes
+// =================================================
+const SEED=`#Do Mayor|R
+En esta reunión Cristo está
+Hay una fiesta, fiesta, fiesta
+Él es mi rey por tanto yo le amo
+El aleluya es una alabanza
+Estamos de fiesta con Jesús
+Estamos hoy de fiesta gocémonos hermanos
+Gozo, gozo, gozo yo quería
+Honra y gloria, Honra y gloria
+Digno de gloria y, de alabanza y, digno de honor
+Vamos a alabar al señor con pandero y danza
+Siento que me lleno de poder
+Jehová está en su templo
+Esta es una fiesta, fiesta pentecostal
+Si has conocido al señor alábale
+Tu misericordia es más grande que los cielos
+Yo le alabo de corazón yo le alabo con mi voz
+Quien dijo que no, que no había victoria
+Orando sin cesar venceremos para poder vence
+Venceré porque él está conmigo
+Me salvó Jesucristo me salvo
+Traemos sacrificio de alabanzas a la casa del señor
+Cantad a Jehová cantico nuevo
+Haz tu casa sobre la roca que Jesucristo te ayudará
+Jesús mi capitán me ayuda a navega
+La iglesia es tuya señor te pedimos
+Yo tengo un ministerio nuevo
+Espíritu de Dios desciende sobre mí
+Séllame señor con el sello de tu nombre
+Jesús está pasando por aquí
+La gloria de jehová cayó en el Sinaí
+Aquí bajando está, aquí bajando está
+Anoche estuvimos de fiesta
+Yo quiero recibir poder para caminar con….
+No sabes lo que en damasco pasó
+Cuando Cristo vino a mi corazón
+Yo sé que fue la sangre
+Cadenas tenía yo
+Soy libertado gloria a Dios
+Hay un pueblo que vive muy feliz
+Soy feliz Cristo me salvó
+En la iglesia del señor se siente gozo
+Viva la fe viva la esperanza viva el amor
+Para que pecar si soy salvo si ya tengo tanta luz
+El nombre de Jesús es dulce
+Yo sé que mi redentor nos viene a levantar
+Nos vamos a gozar Nos vamos a gozar
+Jesucristo está vivo la tumba está vacía
+A la luna yo no quiero ir
+Somos de él podemos decir que somos de él
+Venceré porque él está conmigo
+Dios llama a jóvenes hoy
+Yo soy misionero
+Testifiquemos que solo hay gozo
+Adelante la iglesia de cristo
+Adelante juventud con valor sin temor
+Somos los guerreros cristianos verdaderos
+Cristo necesita jóvenes valientes
+Los jóvenes que cantan por amor a Cristo
+#Re Mayor|R
+Los salvados cantan y se alegran ya
+Dándole a las palmas yo quiero manifestar
+No hay Dios más grande que Jesús
+En el cielo te alaban, te sirven, te adoran
+Día a día te buscaré, día a día te anhelo más
+Este culto va a estar maravilloso
+Un fuego aquí un fuego allá
+El espíritu de Dios se derramó
+Aquí está el santo espíritu con fuego celestial
+Algo está descendiendo
+Dame del agua que salta para la vida eterna
+Jacob luchó con el ángel por una bendición
+Aquí se siente la presencia de Dios
+La iglesia del señor se tiene que mover
+Cristo rompe las cadenas
+Vamos por montes y collados
+Pecador el santo espíritu te llama a ti
+Aquí en esta iglesia conocí a Jesús
+testifiquemos que solo hay gozo, que solo hay
+Solo Dios hace al hombre feliz
+Yo tengo el Cristo vivo y su nombre es Jesús
+El evangelio de Jesucristo es una ofrenda de grande amor
+Si me importa la iglesia donde vayas
+Vamos hermanos vamos adelante siguiendo
+Su amor está corriendo ya
+Trabajad y orar en la viña
+Mi ofrenda doy
+Construir el templo
+#Mi Mayor|R
+Dale un toque de tu gloria señor
+Aquel que caminó sobre las aguas
+Alabaré alabaré, alabaré a mi señor
+Alabad a Jehová naciones
+Pueblos todos batid las manos
+Yo siento gozo en mi alma
+Vamos cantando hasta que baje el poder
+Mirad bendecid a Jehová
+Cuando pienso en lo lindo que es
+Digno eres Señor de recibir la honra
+Es Jesucristo Jehová la roca
+Digno eres señor de recibir el libro
+No hay Dios tan grande como tú
+Como la sombra de Pedro
+Era una escalera que Jacob veía
+Gracias señor por haberme traído aquí
+Jesucristo es real, es real en mi
+Cuando Cristo levante su iglesia habrá llantos
+Veremos en las nubes a Jesús, cuando venga con poder
+Hay una patria que Cristo ofrece
+Cristo me dijo que venía otra vez
+Quiero andar las calles de oro con Jesús
+Él es el gran yo soy el alfa y la omega
+Yo soy aquel que hablo a Moisés en la zarza que ardió
+Ya libre soy, ya libre soy, ya libre soy de la maldad
+Bendición, bendición recibiré si confío en las promesas del señor
+Hay un motivo que es de grande gozo
+Tenemos el poder del espíritu santo
+#Fa Mayor|R
+Si sigo luchando siempre Cristo me sostendrá
+Yo tengo un Dios que escucha lo que pido
+Cuando Jesús caminaba sobre las olas del mar
+Levántate pueblo ya viene tu rey
+Ebenezer, hasta aquí nos ayudó Jehová
+Jesús está aquí aleluya pide lo que quieras
+Oh que alegría llegó el pentecostés
+Desciende aquí
+Ya, ya, ya llegó el avivamiento
+Ardiendo en fuego mi alma está
+Ven, ven, ven, espíritu divino
+La fuente de arriba fluyendo está
+Yo siento en mí el Cristo de poder
+El espíritu santo que llenó mi corazón
+Vamos juntos, vamos a pedir
+La sangre de Cristo lava, lavó mi ser
+Yo soy testigo del poder de Dios
+Yo siento paz y gozo en mi corazón
+Cristo es la solución de todos
+Quién como tu bendito señor
+Misionero del gran rey
+Tú me llamas señor
+Al señor yo le quiero servir
+Alrededor del mundo
+Marchad oh juventud
+Quién irá ¿Quién irá? ¿Quién la luz les llevará?
+#Sol# Mayor|R
+Con Cristo estoy contento con Cristo quiero estar
+Es un canto de libertad
+Libertad, libertad, oh que buena, es aquella que da el salvador
+Esta iglesia le canta y le adora
+Hermanos batid las manos
+El gozo que siento yo
+Este gozo que yo siento en mi alma
+Con que me presentaré ante Jehová
+Jehová está conmigo como poderoso gigante
+Si quito la mirada del señor Jesús
+Yo tengo un Dios muy, muy, muy grande
+Somos los conquistadores pentecostales
+La juventud cristiana nos vamos a gozar
+El mundo necesita conocer a Dios
+Cristo nuestro Rey está aquí
+Como el arca de Noé sobre las aguas
+Yo tengo el Cristo de poder
+El Cristo de poder ese es mi Cristo
+Qué bueno es Jesucristo El me salvó a mí
+Si eres tú un joven o eres un anciano
+Yo vine a adorar a Dios con todo mi corazón
+Estoy alegre, alegre muy alegre…
+Si salvo soy debo decir las maravillas del señor
+Los ídolos no tienen poder
+Solamente en cristo, solamente en él…
+Solo el poder de Dios (lento)
+Alabaremos al señor con gran devoción
+Amo a mi Dios amo a mi Dios
+Busca la bendición de Dios
+Demos gracias al señor demos gracias
+Con mis labios y mi vida te alabo señor
+Dios está aquí que precioso es
+El Cristo que se alaba aquí es el Cristo vivo
+Oh no sabéis que sois el templo
+Yo no sé a lo que tú has venido
+El es el rey, el es el rey de aquí
+yo vengo a tu presencia dando gloria al señor…
+Yo vivo señor porque tú vives
+Yo vivo porque Cristo vive en mí
+Santo eres tu señor (yo anhelo tu palabra con libertad, yo anhelo…
+Tenme brillando señor tenme brillando por ti
+Edifique mi casa
+Quién nos podrá separar del amor de cristo
+Aquí en esta iglesia de fe y de poder
+Oh hermanos en la fe juntemos los corazones
+Ciento veinte estaban allá en Jerusalén
+Yo me quedo con el Dios de Elías
+El espíritu de Dios se mueve
+Yo si sé, yo si sé que pasó en pentecostés
+Recibe poder de lo alto
+Yo quiero sentir el espíritu de Dios
+Lléname con tu espíritu señor
+Lléname con tu poder, úsame con tu…
+Alguien está aquí yo sé que es Cristo
+Se mueve la mano de Dios y su palabra es viva
+Mi Dios es bueno, mi Dios es bueno
+La dulce presencia de Dios está en este lugar
+Pasa por aquí señor pasa por aquí
+Mi esperanza y mi castillo eres tú
+Yo voy a ver a mi señor hermoso
+ya viene Cristo señales hay
+ya viene, ya viene, ya viene mi Jesús…
+Si todo lo tengo en Cristo nada tengo que envidiar
+Suenan las trompetas en el tercer cielo...
+Cuan gloriosa será la mañana
+La sangre de Cristo lavó mi corazón
+Las aguas del rio del Jordán
+En ese nombre hay poder
+Hay una senda que el mundo no conoce
+Ama si quieres ser feliz
+Yo te amo hermano yo te amo hermana
+Te amo con el amor del señor
+Mirad cuan, bueno y cuan, delicioso es
+Mi Dios es bueno
+En mi corazón hay banderas de amor
+El hombre que anduvo en galilea
+De la fuente de abajo me ha dado
+Hazme un vaso señor
+Qué bueno es alabarte jehová y cantar salmos a tu nombre
+El poder de Dios es fuego (la unción de Dios está aquí)
+#La Menor|R
+Santo, santo tú eres
+Cuando el pueblo alaba a Dios suceden cosas
+Dios está presente
+Te exaltaré mi Dios mi rey
+Te amo Jehová fortaleza mía
+Aunque un ejército acampe contra mí
+No puede estar triste un corazón
+Gózate delante del señor
+Venid todos y celebrad
+Vamos escalando peldaños
+Un paso más, un paso más de fe
+Los que esperan los que esperan en Jehová
+En el cielo todos cantan aleluya
+Yo me alegre con los que me decían
+Yo siento gozo en mi alma yo siento gozo, gozo
+Alabamos al señor porque él es bueno
+Hay victoria, hay victoria
+Somos más que vencedores
+El victorioso vive en mí
+Cantaré al señor por siempre
+Jehová es mi guerrero
+Hoy venimos a la casa del señor de gloria
+Yo he creído en un poder que no se toca
+Este avivamiento ¿Quién lo apagará?
+Clamando estoy a ti señor
+Una zarza que en un monte
+Fuego
+Cuando faraón dejó ir al pueblo
+Haré un altar para ti con sacrificio de alabanzas
+Enviado soy de Dios
+Aunque tenga que cruzar montes y valles
+Llorando irán los que llevan
+Yo sembré Apolo regó
+Grande y Fuerte Es Nuestro Dios - Miel San Marcos
+Queremos Fuego - Jesús Worship Center
+#Si Menor|R
+Como no he de expresar la gratitud
+Santo , es el señor Dios todopoderoso
+Cantad a jehová, un cántico nuevo
+Ven te invito a cantar al señor
+Los muros caen
+Pues tú glorioso eres señor
+Esta es la iglesia del señor casa de Dios
+Amigo ven a Cristo que el señor te llama
+Cristo ha mandado de ir por todo el mundo
+Cuando perdido yo me hallaba
+Yo sé que cristo volverá muy pronto
+Como las aguas del río hacia la orilla del mar
+Pronto vendrá el señor su iglesia a levantar gloriosa
+Cómo ladrón en la noche
+Te espero, señor te espero porque tú eres lo único que tengo
+Suena la trompeta y la iglesia está de viaje
+Cántico nuevo cantaré a Jehová
+Para ti oh señor para ti quiero cantar
+Quién ¿Cómo Jehová?
+Grande es el señor el rey del universo
+Dios es nuestro amparo, nuestra fortaleza,
+No temas porque yo te redimí
+Santo, santo, santo dicen los serafines
+Yo celebrare, cantaré a él
+Te alabaré, te alabaré
+Su gloria cubrió los cielos
+Pandero y danza
+Me gozaré, me alegraré, y cantaré al señor
+La alabanza a Dios cambia las cosas
+Nada es imposible para Dios, la lepra de…
+Yo tengo a Dios quien con sus ángeles cuida de mí
+Maravilloso es el señor Jesús Él reina con poder
+Con oleo de alegría me has ungido con gozo
+El señor está en este lugar
+Cuando el señor hiciere volver la cautividad
+Cuando los profetas clamaron a Baal
+La fortaleza de mi vida es Jesucristo
+Vamos a romper las cadenas
+En el altar de Dios
+Dios está aquí si Dios está yo lo siento en mi
+Quien es el rey? de Israel
+Aquí se canta
+Dios de milagros y amor
+Espíritu de Dios llena mi vida
+Pon aceite en mi lámpara señor
+Satúrame señor con tu espíritu
+Pon aceite en mi vida señor de tu fuego en mi corazón
+No hay un saludo más lindo
+Shalóm Adonaí, Shalom
+Que maravilla es tener una familia
+#Re Menor|R
+Cuando pronunció su nombre él se muestra con poder
+El león de Judá ha venido
+El Señor Es Mi Rey, Mi Todo - Tony Pérez
+Aquí está el poderoso
+Todo lo puedo en Cristo
+Aclamad a Dios con alegría toda la tierra
+Cada día me siento más alegre
+Juventud colombiana Jesús te llama
+Celebra victorioso el triunfo de Cristo
+Porque de tal manera
+#Mi Menor|R
+El día de pentecostés
+Elías oraba en el monte Carmelo
+Todo lo que respire alabe a Jehová
+Majestuoso, victorioso,
+Los leones me rodean
+El poderoso de Israel
+Si tuvieras fe
+Alza tus ojos y mira - Marco Barrientos
+Por las calles de palestina Cristo andaba
+Jesucristo es tan grande
+Cuando venga de los cielos el señor
+¿No sabes tú pecador que Jesús su sangre
+Dios donde quiera está
+Hosanna - Marcos Barrientos Sim
+Levántate y Sálvame - Marcos Witt
+#Sol# Menor|R
+Esta alabanza es para alabar a Dios
+En el principio el espíritu de Dios
+Jerusalén que bonita eres
+El Nombre de Jesús es poder
+Grandes y maravillosas son tus obras
+Aunque otros canten para otros dioses
+Celebremos y adoremos
+La única razón de mi adoración
+Dios subió a su trono
+Oh moradora de Sión alaba a Jehová
+La sola presencia de Cristo Jesús
+Los Muros Caerán - Miel San Marcos
+Levántate - Marcos Witt
+Danzando - Christine D'Clario
+En los Montes, en los Valles - Marcos Witt con Funky
+Hay libertad en la casa de Dios
+#Si Mayor|L
+Sobrenatural
+Te alabo hoy
+Como gota de agua
+Al que debo yo servir vino a servirme
+Hay momentos tan especiales junto a ti señor
+De tal manera me amó
+Por todo tu amor te doy gracias
+Si hemos llegado aquí, si estamos reunidos
+La victoria está en Jesús, solo tienes que saber
+He llegado a este lugar
+Levanto mis manos
+Más que nunca señor yo te amo
+Venimos ante ti señor para adorarte, para exaltarte mi Dios
+Renuévame, señor
+Muchas victorias he tenido en Dios, he luchado…
+De gloria en gloria te veo
+No daré mi vida a nadie más que a ti
+Usa mi vida - Marcos Witt
+Quiero que estés en mi alma
+Restáuranos, danos tu gloria
+Has de mí un instrumento, un instrumento de adoración
+Tómame, renuévame, señor que estoy
+Cómo zaqueo yo quiero subir
+En el santo nombre de Jesús hay todo poder para librar
+Tu fidelidad es grande
+Me ha tocado, sí me ha tocado y ahora sé que el…
+Dad y se os dará, dice el señor, dice el señor en su palabra
+Con Manos Vacías - Jesús A. Romero
+Tú Estás Aquí - Marcela Gandara
+No Basta - Juan Carlos Alvarado
+Al Estar Ante Ti - Alejandro Del Bosque
+Amamos Tu Presencia - Miel San Marcos
+Quiero Cantar Una Linda Canción - Marcos Witt
+Tu Amor No Tiene Fin - Generación 12 Ft. Redimi2
+Al Mirarte a Ti - Majo y Dan
+Jesús en el Centro - Israel Houghton
+Hasta Ver Tu Gloria - Barak
+Necesito Que Me Ayudes - Billy Laboy
+He Decidido Seguir a Cristo - Himno Clásico
+Estar Contigo - Job Gonzales
+Cumpleaños - Jennifer Lluberes
+Si tú no me guardas - Hno. Pedro Osorio
+Pacto de amor - Dúo Clásico Hermanos Devia
+Oh alma mía - Los Voceros de Cristo
+Votos de fe - Hnos. Devia
+Jubilosos estruendos se oían - Los Serafines Del Rey
+Su gloria me dio - Danilo Ordoñez
+Sus palabras - Aquerles Ascanio
+Es Jesús - Ministerio David, Israel y Mercy
+No me dejes caer - Olger Ascanio
+Quiero permanecer - FECP
+Devuélveme el gozo - El Tabernáculo Cristiano
+El alfarero (ranchera) - Nancy Ramirez
+He llorado sonriendo - Aquerles Ascanio
+Bien pudo hacer - Oscar Medina
+Dios bienvenido a este lugar (Que se abra el cielo) rectificar
+#Do Mayor|L
+Venimos ante ti señor con corazones sinceros
+Dicen que no existes
+La gloria es para ti
+Soberano Dios, Dios omnipotente rey de reyes
+mi señor te quiero
+Santo mi corazón te adora mi corazón te quiere
+Es hora de alabar a Dios
+A ti, el alfa y la omega
+Abre mis ojos oh, Cristo
+vine a adorarte vine a exaltarte vine a decir que eres mi Dios
+Dios está aquí tan cierto como el aire que respiro
+Ven espíritu ven, y lléname señor
+El espíritu de Dios está en este lugar
+No hay nada mejor que estar con cristo
+Mira el cordero de Dios
+Fue clavado en la cruz por mí
+Cuando pienso en la cruz de mi Cristo y en todo…
+Jesús yo te amo, Jesús yo te amo, Jesús yo te amo a ti
+Porque para siempre oh Dios, tu misericordia es
+Yo quiero ser señor amante como el barro
+Yo quiero más y más de Cristo, yo quiero mas
+Jesús de veras quiero hablar contigo porque tu presencia
+Tal como soy señor
+Hacemos hoy ante tu altar
+Quiero que tú seas luz en mí, quiero…
+Como río sin agua soy yo, sin ti
+Él es mi paz
+Yo sé que Cristo siempre me ayudara
+Puedo confiar en el señor que él no va a faltar
+Los que confían en jehová son como el monte
+Estoy confiando señor en ti, tú eres fiel señor
+Dios me ayudará al clarear la mañana
+Escóndete en la mano del señor
+Alguien necesita aquí de ti Jesús
+Divino compañero del camino
+En tus manos señor pongo mi vida ahora
+Cruzando el valle voy, hasta llegar allá
+Ayúdame a mirar con tus ojos
+Hermoso Nombre - Hillsong
+Háblame - Barak
+Al Que Está Sentado en el Trono - Marcos Brunet
+Sangre Que Me Da la Paz - Cesar Dario
+Vasija Quebrantada - Felix Falcon
+Si Tu Presencia Conmigo No Va - Oasis Ministry
+En Totalidad a Ti - Vino Nuevo
+Tu Presencia Es el Cielo Para Mí - Israel Houghton & New Breed
+Hermoso Momento - Kairo Worship
+El Rey Te Mandó a Llamar - Danny Berríos
+Mi Jesús Mi Amado - Jesús Adrián Romero
+Jesús de Nazareth - Dianette Mendez
+Mi Casa y Yo - Tercer Cielo
+Me levantó cuando caído, triste me hallaba yo
+He luchado como un buen soldado
+Arrodillado (Silvio Solarte)
+Cada noche que pasa (Nunca quiero volver)
+A solas con Dios
+Para mí es el Rey del universo
+Si esta iglesia hoy marcha triunfante - Aquerles Ascanio
+Sin ti - Danilo Ordoñez
+Señor te amaré - Linaje Real
+En todo momento - Danilo Ordoñez
+Antes que caiga la noche - Eduber y Olger Ascanio
+Yo le amo - Francisco Villareal
+Quiero hablar contigo - Elkin Arias
+Aquí estoy en esta hora - Benjamín Serrano
+Entrega de amor - Alfredy Vargas
+Ser un hijo de Dios - Zacarías Palacio
+La familia - Elvira Piña
+Te seguiré - Aquerles Ascanio
+#Re# Mayor|L
+El padre que siempre soñé----Rectificada Lam
+Inexplicable - Denicher Pol
+Preciosa Sangre - Marco Barrientos y Julio Melgar
+Digno - Marcos Brunet
+Derramo el Perfume - Montesanto
+Estoy Convencido - Averly Morillo
+Espera el Tiempo de Dios - Isaac Valdez
+Si tú quisieras - Eduber
+Hablar contigo - Aquerles Ascanio
+Sin ti no soy nada - Aquerles Ascanio
+Mejores momentos - Aquerles Ascanio
+Nunca me faltes tú - Elkin Arias
+Sabes que te amo - Eduber Ascanio
+Voy a clamar victoria - Aquerles Ascanio
+Quince años que hoy se van - Hnos. Devia
+A tu disposición - Aquerles Ascanio
+Vale la pena - Aquerles y Jonny Arias
+Cristo el primero - Ciro Calderón
+Agradecido - Benjamín Serrano
+Háblame - Eduber Ascanio
+Límpiame - Aquerles Ascanio
+Porqué tanto amor - Luis Carlos Hurtado
+Vivo por Cristo - Aquerles Ascanio
+Hay que clamar - Mokara
+Tu nombre - Mokara
+Padre mío, padre mío - Mokara
+Echa mano al escudo y al pavés - Aquerles y Jonny Arias
+Tu palabra - Esther de la Hoz
+Caminaré - Hna. Liliam García
+En la soledad - Aquerles Ascanio
+Amigo veraz - Aquerles Ascanio
+Amigo ideal - Hermanos Dévia
+No estás escondido, te rescataré
+Recuerda - Aquerles Ascanio
+El rostro del ayer - Eduber Ascanio
+Qué tienes en tú casa- Eduber Ascanio
+Viuda sin nada - Silvio Solarte
+Absoluto - Silvio Solarte
+Te levantaré - Coro Distrito 3
+Te invito a quedarte en mi casa - Eduber Ascanio
+Búscale - Oscar Medina
+Y en ese día en que llegaste tú
+Cuéntale a tu salvador (Adórale)
+Yo sé que estás aquí, siento tu caminar
+Dios siempre tiene el control
+#Mi Mayor|L
+Mi anhelo, es buscar
+Alzaré bandera - Aquerles Ascanio
+Cuando llegué al cielo, izaré bandera- Eduber Ascanio
+Algo está cayendo aquí
+En la presencia de Dios se quita todo dolor
+Tu nombre es como ungüento
+Todavía el señor está buscando
+Hazme lo que debo ser, ayúdame a ser más como tu
+Toma mi mente señor para ti, mis pensamientos
+Es necesario que tu crezcas y que yo mengue señor
+Te vengo a decir oh mi salvador, que yo te…
+Temprano yo te buscaré, de madrugada yo me acercaré a ti
+vengo a rendirme a tus pies, agradecido señor
+Vengo a rendirme a tus pies
+Hoy nos hemos reunido en tu nombre Jesús
+Tuya es mi alabanza
+Al estar en la presencia de tu divinidad
+Estamos juntos otra vez alabando al señor
+Delante de tu trono señor yo quiero estar
+A ti atribuimos la gloria, a ti atribuimos la honra
+Hoy levantamos nuestras manos en señal de gratitud,
+Cante al señor toda la creación (mi Cristo, mi rey nadie es como tú…)
+Mas el Dios de toda gracia, que nos llamó
+Yo quiero más de ti y habitar en tu presencia
+Aquí estoy te ofrezco todo lo que soy
+Señor estamos ante ti (ante tii) para ofrecerte toda la vida
+conozco que todo lo puedes que mi pensamiento no…
+Vengo a ti señor, cámbiame renuévame
+Hoy el sol no está brillando
+Haciendo un recuento de mi vida
+El poder del cristiano está en la oración
+Tus ojos revelan que yo nada puedo esconder
+Misericordia es la que clamo a ti
+Si tan solo tocare el borde de su manto
+Por un momento en tu presencia
+Con mis manos levantadas hacia el cielo
+Santidad hay en el nombre de mi señor
+Tan necesario eres
+Mi pensamiento eres tú señor
+Todo te lo debo a ti
+Que sería de mi si no me hubieras alcanzado
+Padre santo yo estoy aquí recordando
+Hasta aquí yo he llegado por la gracia del señor
+Cristo yo te amo
+Mi despertar y mi atardecer
+Aprendí a vivir a soñar a reír
+Cuando pienso en tu amor
+Como el ciervo busca por las aguas
+Jesús, tú eres la presencia más importante en este lugar
+Hay una unción aquí cayendo sobre mi
+Hoy yo te veo por la fe
+Siento la unción en este lugar
+No hay problema tan grande que Dios no resuelva
+Puedes tener paz en la tormenta
+Esperar en ti, difícil sé que es, mi mente
+El señor es mi pastor nada me faltará
+Heme aquí yo iré señor
+Quien irá abriendo caminos (hombres de valor)
+A tus pies arde mi corazón
+Quiero entregar mi vida a ti, Jesucristo oh
+Por la mañana yo dirijo mi alabanza
+#Fa Mayor|L
+Entra en la presencia de Señor con gratitud
+Padre del cielo te adoramos
+Hay una fuente en mi
+Mi corazón entona la canción
+A el alto y sublime
+Dios va en frente abriendo camino
+Quiero levantar mis manos, quiero levantar mi voz
+Fuerte Dios, consolador
+El alfarero vio un vaso
+Gracias, señor por el día tan lindo de hoy
+Padre mío en ti confió y anhelo en tu presencia adorar…
+Hay una presencia muy sublime
+Exquisita presencia
+Que dulce es tu presencia oh señor
+Digno de gloria de alabanza
+Vine a adorar a Dios
+Dulce refugio en la tormenta es Jesucristo
+Solo con Dios encerrado estoy
+Toma por favor mi mano señor
+No lo que quiera ser ni donde quiera ir
+Que Me Falte Todo Menos Tu Presencia - Zuleyka Barreiro
+Dios Manda Lluvia - Ericson Alexander Molano
+Yeshua - Generación 12
+Tu Mirada - Marcos Witt
+Nada Más - Ayrton Day
+Pertenezco a Ti - Perfume de Alabanza
+Llévame al Primer Amor - Oasis
+Como Dijiste - Christine D'Clario
+La Bendición - Latinoamérica
+Lo Harás Otra Vez - Elevation Worship
+Mas de ti - Pentecostales Somos Uno
+Himno de Victoria - Danny Berrios
+Vestido de blanco - Mokara
+El agua de vida - Aquerles Ascanio
+Qué lindo - Darwin Santamaria (Versión Banda)
+Toca la roca - Eduber Ascanio
+No me dejes morir - Aquerles Ascanio
+Me escogió - Koinonía
+Gloria sea a tu nombre - Sion Band
+Deja de llorar - Danilo Ordoñez
+Jesús eres mi luz - Aquerles Ascanio
+Abrázame - Eduber
+El ayer - Aquerles Ascanio
+Delante de ti - Aquerles Ascanio
+Sin marcha atrás - Celeste
+Gracias papá - Alfredy Vargas
+Hace unos años buscando el agua de la vida
+Mi alma se enamoró de Ti (Mokara)
+Con rumbo hacia el calvario, mi Cristo caminaba
+#Fa# Mayor|L
+A veces son tan duras - Los Clarines del Rey
+Pacto eterno - Peyo Osorio
+La historia de Cristo - Cristo Vencedor (Esposos Suárez)
+Enciende tu luz - Hno. Aquerles Ascanio
+Bella experiencia - Aquerles Ascanio
+Recuerda hoy hermano - Dueto Primaveral
+Vuelve - Elkin Arias
+#Sol Mayor|L
+Nadie Puede Detenerle - Grace Rodríguez
+Aleluya - Avivamiento
+Jesucristo Basta - Un Corazón
+Digno Es el Señor - Marcela Gándara
+Dios Incomparable - Marco Barrientos
+Que Se Abra el Cielo - Christine D'Clario
+La Tierra Canta - Barak
+Te Seguiré - Yashira Guidini
+Jesús Mi Fiel Amigo - Abel Zavala
+Al Final - Lilly Goodman
+A Dónde Iré Jehová Sin Ti - Neway Music
+Yo Tengo un Nuevo Amor - Roberto Orellana
+Alza Tus Ojos - José Luis Reyes
+Yo Venceré - Juan Carlos Negron
+Sueño - Melanie Zapata
+Cara a cara (Marcos Vidal)
+La bondad de Dios
+No hay nadie como tú - Luceli Mosquera
+Ante tu altar (Averly Morillo)
+Suelto (Sarai Rivera)
+Tus bendiciones
+Como sufre un pastor - Eduber Ascanio
+#Sol# Mayor|L
+Basta que me toques señor
+Si tú hablas con Dios las cosas cambiaran
+Acude señor junto a mi
+Engrandeced al rey del universo
+Cada paso que das por la senda en que vas
+Tomado de la mano yo voy con el
+Más que nunca señor yo te amo
+Quiero estar en tu presencia y poderte contemplar
+Te necesito, señor te necesito. Como la sangre que corre por mis venas
+Hay momentos en que palabras no alcanzan
+Digno de honra. (manantial de Inspiración#2)
+Estamos reunidos hoy aquí señor
+Gracias Cristo bendito, gracias porque me amas
+Agradecimiento hay en mi corazón
+Te alabo, te alabo y mi alma no se cansa de al…
+Tu amor por mí es más dulce que la miel
+Por la mañana yo dirijo mi alabanza a Dios que
+Yo quiero estar ante ti mi señor
+Vengo hoy a postrarme a tus pies
+Me he entregado con todo a mi Cristo
+Has de mí una ofrenda, de adoración a ti
+Señor capacítame y lléname con tu espíritu santo
+Quiero señor que me uses
+Heme aquí, envíame a mí
+Pablo y silas (Oasis ministry)
+La sunamita (Monte Santo)
+Quieto estaré (Still - Hillsong Worship)
+Ya no soy esclavo (Julio Melgar)
+Dame de beber (Marco Barrientos)
+Alza tus manos y dile te necesito
+Gran yo soy
+Llévame a la cruz (Majo y Dan)
+Como en el cielo (Elevation worship
+Your spirit (coro adolescentes distrito 5).
+Apasionados (barak)
+Tus cuerdas de amor (Julio melgar)
+Si te tengo a ti lo tengo todo
+Qué bueno es el señor
+#La Menor|L
+Incomprensible Amor - Vientos de Gloria | New Wine
+Ven Espíritu Santo – Barak
+A SUS PIES (Jesús Adrian Romero
+Por gracia estoy aquí - Aquerles
+Tú eres todo - Linaje feat Cristian Campuzano
+Me levantaré - Afroson
+No se puede vivir sin ti señor - Hnos. Novoa
+Contigo estoy - Vida Nueva
+Nunca quiero volver - Oscar Medina
+Admirable Dios - Ministerio Renacer
+#Si Menor|L
+Agradecimiento
+Merecedor de alabanza
+Si mi vida es caña cascada
+Como olvidarte (Celeste)
+Seguirte solo a ti señor
+La presencia de Dios está aquí yo la siento en mi
+Jesús, Jesús, Jesús. es el nombre que mi corazón
+Desde el fondo de mi corazón te canto
+Jesús es digno, de toda gloria, de mi alabanza…
+Quiero amarte señor
+La oración de un alma arrepentida
+Cristo es la peña de Oréb
+Amémonos de corazón
+Oceanos (Evan Craft)
+Ese vacío, vacío - Guillermo Devia
+Llora el corazón - Celeste
+Un hogar con Dios - Adoradores de Cristo
+Siento que te amo - Los Voceros
+Tu amor por mi fue más grande - Verbo y Vida
+#Do Menor|L
+De Que Te Vale - René Gonzales
+Vuelve a Casa - Lilly Goodman
+Sin Dolor - Lilly Goodman
+Gracia - Averly Morillo
+Necesito un Encuentro - New Wine
+Aceite Fresco - New Wine
+Tú Eres Rey - Barak Feat. Christine D'Clario
+#Re Menor|L
+Yo sé que estas aquí señor
+Unos brazos humildes se abrieron
+Si no hubiera sido por el señor
+Gracias, gracias, señor (Me has tomado en tus brazos)
+Tu misericordia es mejor que la vida
+Santo digno (a ti clamé y me sanaste
+Dios como el incienso quiero entrar ante tu altar
+Señor llévame a tus atrios
+Su nombre es Jesús el nombre más lindo
+Dios no nos trajo hasta aquí para volver atrás
+Creo en ti
+Todo es de mi cristo
+Postrándonos ante ti señor tu presencia
+Venid a mi dice el señor a todo aquel
+Sin Dios nada somos en el mundo
+Con Poder - Barak
+Inúndanos - Kabed
+Pues Tu Nombre Es Santo - Paul Wilbur
+Haz Llover - José Luis Reyes
+Rodeado - Grupo Hope & Tba Worship Feat. Misael J
+Iglesia - Lilly Goodman
+Había un vacío en mi vida
+Cristo, tú conoces mi vida y sabes lo que estoy sintiendo
+Nada para un adorador - Silvio Solarte
+Cristo - Vida Nueva
+Único - Jeicson Devia
+Espero por ti - Zabad
+Tengo razones - Aquerles Ascanio
+Creo en ti - Eduber Ascanio
+Con Cristo me basta - Eduber Ascanio
+#Mi Menor|L
+Quién Como Él - Natalie Billini
+Soy Amante de Tu Presencia - Ingrid Rosario
+Yahweh Se Manifestará - Oasis Ministry
+Mesías Ven - Averly Morillo
+Tuyo Es el Reino - Averly Morillo
+Por ti (Vida Nueva)
+Vestido de blanco quiero estar
+Estoy aquí, desesperado por Ti
+#Fa Menor|L
+Yo navegaré en el mar de tu espíritu
+Aleluya -gloria aleluya
+Amor inmensurable
+Tú existes - Versión Clásica
+¡Despierta! - Coro Metropolitano Medellín
+Espíritu Santo estoy aquí - Eduber Ascanio
+Impactante - Versión Celeste
+Milagroso, abres camino
+#La Mayor|L
+Él es mi fuerte y gran salvador
+Has buscado la paz y divino solaz
+Gracias mi señor mil gracias
+En el santo nombre de Jesús
+Me he entregado con todo a mi Cristo
+Úsame
+Si me preguntan que quien ha cambiado mi vida
+Yo me quedo con el Dios de Elías
+Amor, amor, de Dios
+Has terminado tu carrera
+Escogido fui de Dios en el amado
+Lávame en tu sangre, salvador
+Por la sangre, por la sangre
+Estando en miserias y en mal pertinaz
+Todo, en todo es Jesucristo
+Ya no se tarda el señor
+Acuérdate joven de tu creador en los días de tu juventud
+La Historia de Cruz
+#Do Mayor|L
+La iglesia, la iglesia te alaba
+Dios entro en el mundo como hijo
+#Re Mayor|L
+Andando yo errante sin Dios y sin perdón
+Hace mucho tiempo he querido saber
+Hay un canto de alabanza en el trino de las aves
+Dios manda tu gran poder
+Cristo está buscando obreros hoy
+Solo había oscuridad
+Escapa por tu vida hoy
+Si me llenaras con tu espíritu señor
+Si fueras al campo podrías mirar las flores
+Canto de mi alabanza
+Pecador ven a Cristo Jesús
+Yo quiero trabajar por el señor
+Oh jóvenes venid, su brillante pabellón
+Junto a la cruz do Jesús murió
+En la cruz, en la cruz do primero vi la luz
+Quién es aquel que hasta el mar le obedece
+Haciendo un recuento de mi vida
+Es el amor el vínculo perfecto, con el que todos nos debemos amar
+#Mi Mayor|L
+Cuando cesen los conflictos de la vida terrenal
+Hay poder, poder, sin igual poder
+Cristo es mío, mío
+Voy feliz al dulce hogar
+Un día Cristo volverá
+En las olas inmensas de embravecido mar
+Oh, sí, ¡yo quiero andar con Cristo!
+Jesús mi familia es para ti
+Seguiré adelante
+Te costó la vida darme la vida
+Dame tu mano poderosa señor
+Una ofrenda especial
+Teniendo un mismo sentir
+#Fa Mayor|L
+Te invito a nadar en el rio de Dios
+Ahora yo soy libre (libre)
+Mi cristo quiere salvarte
+Si acaso mengua tu fe, procura no desmallar
+#Sol Mayor|L
+Cuando Jesús descienda al mundo otra vez
+No hay otro Dios
+En tu cumpleaños quiero desearte
+En este atardecer del día de la gracia
+#Sol# Mayor|L
+Soy bautizado como manda el salvador
+Brilla en el sitio donde estés
+Amigo como Él
+Si en tu vida no hay paz
+La iglesia se está preparando y está trabajando a todo vapor
+Los tiempos difíciles se acercan ya
+Ayúdame señor parta seguir marchando tras tus pisadas
+cuando cantan las aves del campo
+#La Menor|L
+En tu mano quiero estar señor
+#Do Menor|L
+Alma mía en Dios solamente reposa
+#Sol Menor|L
+Antes que hubiera cielo, Jesús era Dios
+#Do Mayor|R
+Te Daré lo Mejor
+#Re Mayor|R
+Que Se Llene Tu Casa - Ingrid Rosario
+En el Nombre de Jesús - Ingrid Rosario
+Te Alabaré Mi Buen Jesús - Danilo Montero
+#Fa Mayor|R
+Libre Yo Soy Libre - Juan Carlos Alvarado
+Eres Señor Vencedor - Juan Carlos Alvarado
+#Sol Mayor|R
+Cristo No Está Muerto - Juan Carlos Álvarado
+Te Doy Gloria - En Espíritu y En Verdad
+Toneladas de Alabanza - Rolando García
+#Sol Mayor|R
+Rey - Christine D'Clario
+Gloria en lo Alto - Christine D'Clario
+Cuando Él Me Toca - Propósito ft. Arianny Aquino`;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const NOTAS=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],LET={Do:'C','Do#':'C#',Re:'D','Re#':'D#',Mi:'E',Fa:'F','Fa#':'F#',Sol:'G','Sol#':'G#',La:'A','La#':'A#',Si:'B'},DEL='__del__';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+function seed(){let k='',c='R',o=[];SEED.split('\n').forEach(l=>{if(l[0]=='#')[k,c]=l.slice(1).split('|');else if(l.trim()){const p=l.trim().split(' - ');o.push({id:'s'+o.length,n:p[0],a:p.slice(1).join(' - '),k,c,o:o.length})}});return o}
+const today=new Date().toISOString().slice(0,10);
+function seedC(){return[{id:'c1',name:'Culto Dominical',date:today,time:'09:00',director:'',note:'',items:{}},{id:'c2',name:'Culto de Oración',date:today,time:'19:00',director:'',note:'',items:{}}]}
+let S={songs:[],cultos:[]},FB=null,db=null;try{const j=JSON.parse(ls('dpm_c')||'null');if(j)S=j}catch(e){}if(!S.songs.length)S.songs=seed();if(!S.cultos.length)S.cultos=seedC();
+const U={tab:'cul',lead:false,nt:ls('dpm_nt')||'S',cid:(location.hash.match(/^#c-(\w+)$/)||[])[1]||S.cultos[0].id,f:'all',ft:'',q:'',lim:150,ed:null,ec:null,empty:false,dirty:0};
+const who=()=>$('#who').value.trim()||'Anónimo',song=id=>S.songs.find(s=>s.id==id),act=()=>S.cultos.find(c=>c.id==U.cid)||S.cultos[0],mon=c=>(c.date||'').slice(0,7);
+const items=c=>Object.entries(c.items||{}).map(([e,v])=>({e,...v})).sort((a,b)=>a.pos-b.pos);
+const uso=(sid,m)=>S.cultos.reduce((n,c)=>mon(c)==m?n+Object.values(c.items||{}).filter(i=>i.sid==sid).length:n,0);
+const tone=k=>{const[r,m]=(k||'Do Mayor').split(' '),mn=m=='Menor',s=r+(mn?' m':''),l=LET[r]+(mn?'m':'');return U.nt=='L'?l:U.nt=='S'?s:s+' · '+l};
+const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'',cache=()=>ls('dpm_c',JSON.stringify(S));
+function st(t,c){const e=$('#st');e.textContent=t;e.className='pill '+(c||'')}
+function toast(t,ok){const e=$('#toast');e.style.background=ok?'#15803d':'#b91c1c';e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+// ---------- Firebase ----------
+async function initFB(){if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('PEGA'))return st('Local');
+try{const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');FB=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');db=FB.getFirestore(A.initializeApp(firebaseConfig));st('Conectando…','sav');const bad=()=>st('Sin conexión');
+FB.onSnapshot(FB.collection(db,'songs'),q=>{const a=[];q.forEach(d=>a.push({id:d.id,...d.data()}));U.empty=!a.length;S.songs=a.sort((x,y)=>(x.o||0)-(y.o||0));cache();rr();st('En vivo','live')},bad);
+FB.onSnapshot(FB.collection(db,'cultos'),q=>{const a=[];q.forEach(d=>a.push({id:d.id,...d.data()}));S.cultos=a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')||(x.time||'').localeCompare(y.time||''));if(!S.cultos.find(c=>c.id==U.cid)&&S.cultos[0])U.cid=S.cultos[0].id;cache();rr();st('En vivo','live')},bad)}catch(e){db=null;st('Local')}}
+async function wr(fn){st('Guardando…','sav');try{await fn();if(!db)st('Local')}catch(e){toast('No se pudo guardar: '+e.message);st(db?'Sin conexión':'Local')}}
+const stamp=()=>({updatedAt:FB.serverTimestamp(),updatedBy:who()});
+const setP=(o,p,v)=>{const a=p.split('.');let x=o;a.slice(0,-1).forEach(k=>x=x[k]||(x[k]={}));v===DEL?delete x[a.at(-1)]:x[a.at(-1)]=v};
+const saveSong=o=>wr(async()=>{if(db)await FB.setDoc(FB.doc(db,'songs',o.id),{n:o.n,a:o.a||'',k:o.k,c:o.c,o:o.o,...stamp()},{merge:true});else{const i=S.songs.findIndex(s=>s.id==o.id);i<0?S.songs.push(o):S.songs[i]=o;cache();render()}});
+const delSong=id=>wr(async()=>{if(db)await FB.deleteDoc(FB.doc(db,'songs',id));else{S.songs=S.songs.filter(s=>s.id!=id);cache();render()}});
+const saveCulto=o=>wr(async()=>{if(db)await FB.setDoc(FB.doc(db,'cultos',o.id),{name:o.name,date:o.date,time:o.time,director:o.director,note:o.note,...(o.isNew?{items:{}}:{}),...stamp()},{merge:true});else{const i=S.cultos.findIndex(c=>c.id==o.id);const{isNew,...r}=o;i<0?S.cultos.push({...r,items:{}}):Object.assign(S.cultos[i],r);cache();render()}});
+const delCulto=id=>wr(async()=>{if(db)await FB.deleteDoc(FB.doc(db,'cultos',id));else{S.cultos=S.cultos.filter(c=>c.id!=id);cache();render()}});
+const patch=(cid,f)=>wr(async()=>{if(db){const x={...stamp()};for(const k in f)x[k]=f[k]===DEL?FB.deleteField():f[k];await FB.updateDoc(FB.doc(db,'cultos',cid),x)}else{const c=S.cultos.find(c=>c.id==cid);c.items=c.items||{};for(const k in f)setP(c,k,f[k]);c.updatedBy=who();cache();render()}});
+async function upSeed(){const a=seed();await wr(async()=>{for(let i=0;i<a.length;i+=400){const b=FB.writeBatch(db);a.slice(i,i+400).forEach(s=>b.set(FB.doc(db,'songs',s.id),{n:s.n,a:s.a,k:s.k,c:s.c,o:s.o,...stamp()}));await b.commit()}});toast('Repertorio subido ('+a.length+')',1)}
+function addSong(sid){const c=act();if(!U.lead||!c)return;const u=uso(sid,mon(c));if(u>=MAX)return toast('Límite alcanzado: esta canción ya fue programada 2 veces en este mes');const e='e'+Date.now()+Math.random().toString(36).slice(2,5),pos=Math.max(0,...items(c).map(i=>i.pos))+1;patch(c.id,{['items.'+e]:{sid,voz:'',nota:'',pos}});toast('Agregada: '+song(sid).n,1)}
+// ---------- Vista ----------
+const rr=()=>{const a=document.activeElement;if(a&&a.classList.contains('inl')){U.dirty=1;return}render()};
+function render(){const a=document.activeElement,id=a&&a.id,p=a&&a.selectionStart,c=act();
+document.body.className=U.lead?'':'vista';document.documentElement.className=ls('dpm_th')=='light'?'':'dark';$('#md').textContent=U.lead?'🔓 Modo Líder (Edición)':'🔒 Modo Integrante';$('#md').className='btn '+(U.lead?'am':'');
+$('#seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==U.nt));$('#hc').innerHTML=S.cultos.map(x=>`<option value="${x.id}" ${x.id==U.cid?'selected':''}>${esc(x.name)}</option>`).join('');
+$('#main').innerHTML=`<nav class="flex gap-1 border-b mb-3 noprint" style="border-color:var(--b)"><button class="tab ${U.tab=='cul'?'on':''}" data-a="tab" data-v="cul">Cultos y Repertorio <span class="pill">${S.cultos.length}</span></button><button class="tab ${U.tab=='dis'?'on':''}" data-a="tab" data-v="dis">Dispensario Virtual <span class="pill">${S.songs.length}</span></button></nav>`+(U.tab=='cul'?cul(c):dis());if(U.tab=='dis')lst();
+if(id&&$('#'+id)){const n=$('#'+id);n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
+function cul(c){if(!c)return'<p class="sub">Aún no hay cultos. Un líder puede crear el primero con “+ Nuevo Culto”.</p><button class="btn am ed" data-a="newc">+ Nuevo Culto</button>';const L=items(c);
+return`<div class="flex items-end gap-2 mb-3 noprint"><div class="mr-auto"><h2 class="text-xl font-extrabold">Cultos y Repertorio Elegido</h2><div class="sub text-sm">Elige un culto y arma su repertorio desde el Dispensario Virtual.</div></div><button class="btn am ed" data-a="newc">+ Nuevo Culto</button></div>
+<div class="flex gap-2 overflow-x-auto pb-2 mb-3 noprint">${S.cultos.map(x=>`<div class="card cc ${x.id==c.id?'on':''}" data-a="selc" data-v="${x.id}"><div class="font-bold hd">${esc(x.name)}</div><div class="sub text-sm">${Object.keys(x.items||{}).length} canciones</div><div class="text-xs sub mt-1">📅 ${esc(x.date)} · 🕘 ${esc(x.time)}<br>👤 ${esc(x.director||'—')}</div></div>`).join('')}</div>
+<section class="card p-4 mb-3"><div class="flex flex-wrap gap-2 items-start"><div class="mr-auto"><div class="lab" style="color:var(--a)">Culto activo · ${L.length} canciones elegidas</div><h2 class="text-3xl font-extrabold">${esc(c.name)}</h2><div class="sub">${esc(fd(c.date))} · ${esc(c.time)} · Director: ${esc(c.director||'—')}</div>${c.note?`<span class="pill mt-2 inline-block" style="color:var(--a)">${esc(c.note)}</span>`:''}</div>
+<div class="flex gap-2 noprint"><button class="btn am" data-a="atril">Modo Pantalla / Atril</button><button class="btn ed" data-a="editc">✎</button><button class="btn ed" data-a="delc">🗑</button></div></div>
+<div class="flex flex-wrap gap-2 mt-3 noprint"><button class="btn" data-a="tab" data-v="dis">Ir al Catálogo</button><button class="btn gr" data-a="wa">Copiar para WhatsApp</button><button class="btn in" data-a="lnk">Compartir Enlace</button><button class="btn" data-a="prt">Imprimir / PDF</button></div></section>
+${L.map((i,n)=>{const s=song(i.sid);if(!s)return'';const k=i.k||s.k;return`<div class="card p-3 mb-2"><div class="flex gap-3 items-center"><div class="num">#${n+1}</div><div class="flex-1 min-w-0"><div class="lab"><span style="color:var(--a)">${s.c=='L'?'Canción lenta':'Coro rápido'}</span> ${s.a?'· '+esc(s.a):''}</div><div class="text-lg font-extrabold hd">${esc(s.n)}</div></div>
+<label class="lab text-right">Tonalidad:<br><select class="tk mono" data-a="key" data-e="${i.e}" ${U.lead?'':'disabled'}>${NOTAS.flatMap(r=>['Mayor','Menor'].map(m=>r+' '+m)).map(v=>`<option value="${v}" ${v==k?'selected':''}>${esc(tone(v))}</option>`).join('')}</select></label>
+<div class="ed flex flex-col gap-1"><button class="btn sm" data-a="up" data-e="${i.e}">↑</button><button class="btn sm" data-a="dn" data-e="${i.e}">↓</button></div><button class="btn sm ed" data-a="rm" data-e="${i.e}">🗑</button></div>
+<div class="grid sm:grid-cols-2 gap-2 mt-2"><label class="lab">Voz líder / solista<input class="inl w-full normal-case" data-e="${i.e}" data-f="voz" value="${esc(i.voz)}" placeholder="Ej. Carlos M." ${U.lead?'':'readonly'}></label><label class="lab">Nota rápida para este culto<input class="inl w-full normal-case" data-e="${i.e}" data-f="nota" value="${esc(i.nota)}" placeholder="Ej. Tiempo rápido" ${U.lead?'':'readonly'}></label></div></div>`}).join('')||'<p class="sub">Este culto aún no tiene canciones.</p>'}`}
+function dis(){const e=U.ed&&song(U.ed),[nt,md]=e?e.k.split(' '):['Do','Mayor'];
+return(U.empty&&db?`<div class="card p-3 mb-2 ed">El repertorio en Firebase está vacío. <button class="btn am" data-a="seed">Subir repertorio inicial</button></div>`:'')+`<div class="card p-3 mb-3 ed"><div class="lab mb-1">${e?'Editar':'Nueva'} canción</div><div class="flex flex-wrap gap-2"><input id="fn" class="flex-1" style="min-width:150px" placeholder="Nombre" value="${e?esc(e.n):''}"><input id="fa" placeholder="Autor (opcional)" value="${e?esc(e.a):''}"><select id="fk">${NOTAS.map(n=>`<option ${n==nt?'selected':''}>${n}</option>`).join('')}</select><select id="fm"><option ${md=='Mayor'?'selected':''}>Mayor</option><option ${md=='Menor'?'selected':''}>Menor</option></select><select id="fc"><option value="L" ${e&&e.c=='L'?'selected':''}>Canción Lenta</option><option value="R" ${!e||e.c=='R'?'selected':''}>Coro Rápido</option></select><button class="btn am" data-a="save">${e?'Guardar':'Agregar'}</button>${e?'<button class="btn" data-a="cancel">Cancelar</button>':''}</div></div>
+<div class="card p-3"><div class="flex flex-wrap gap-2 mb-2"><input id="q" type="search" class="flex-1" style="min-width:160px" placeholder="Buscar por nombre, autor o nota" value="${esc(U.q)}"><select id="ft"><option value="">Toda tonalidad</option>${NOTAS.flatMap(r=>['Mayor','Menor'].map(m=>r+' '+m)).map(v=>`<option value="${v}" ${v==U.ft?'selected':''}>${esc(tone(v))}</option>`).join('')}</select><select id="fcat"><option value="all">Todas</option><option value="L" ${U.f=='L'?'selected':''}>Canción Lenta</option><option value="R" ${U.f=='R'?'selected':''}>Coro Rápido</option></select></div><div id="dl"></div></div>`}
+function row(s,m,btn){const u=uso(s.id,m),x=u>=MAX;return`<div class="card p-2 mb-1 flex items-center gap-2 ${x?'x':''}"><div class="flex-1 min-w-0"><div class="lab"><span style="color:var(--a)">${s.c=='L'?'Lenta':'Coro rápido'}</span> ${s.a?'· '+esc(s.a):''}</div><div class="font-bold">${esc(s.n)}</div></div><span class="pill mono" style="color:var(--a)">${esc(tone(s.k))}</span>${btn}</div>`}
+function lst(){const q=norm(U.q),m=mon(act()||{}),r=S.songs.filter(s=>(U.f=='all'||s.c==U.f)&&(!U.ft||s.k==U.ft)&&(!q||norm(s.n+' '+(s.a||'')+' '+s.k+' '+tone(s.k)).includes(q)));
+$('#dl').innerHTML=`<p class="sub text-sm mb-1">${r.length} canciones · mes del culto activo: ${m}</p>`+r.slice(0,U.lim).map(s=>row(s,m,`<button class="btn sm ed" data-a="add" data-v="${s.id}">+ Al culto</button><button class="btn sm ed" data-a="edit" data-v="${s.id}">✎</button><button class="btn sm ed" data-a="del" data-v="${s.id}">🗑</button>`)).join('')+(r.length>U.lim?`<button class="btn mt-2" data-a="more">Mostrar más (${r.length-U.lim})</button>`:'')}
+function cform(c){const o=c||{name:'',date:today,time:'09:00',director:'',note:''};$('#mcb').innerHTML=`<h2 class="font-bold text-lg mb-2">${c?'Editar':'Nuevo'} culto</h2><div class="grid gap-2"><input id="cn" placeholder="Nombre (ej. Culto Dominical)" value="${esc(o.name)}"><div class="flex gap-2"><input id="cd" type="date" class="flex-1" value="${o.date}"><input id="ct" type="time" class="flex-1" value="${o.time}"></div><input id="cr" placeholder="Director / equipo" value="${esc(o.director)}"><input id="co" placeholder="Nota o aviso (ej. Prueba de sonido 8:30 AM)" value="${esc(o.note)}"><div class="flex gap-2 justify-end"><button class="btn" data-a="x">Cancelar</button><button class="btn am" data-a="savec">Guardar</button></div></div>`;U.ec=c?c.id:null;$('#mc').style.display='flex'}
+function atril(){const c=act();$('#mab').innerHTML=`<div class="flex items-center gap-2 mb-3"><div class="mr-auto"><div class="font-extrabold hd">Dispensario de Musica IPUC Los Olivos 2027</div><div class="lab" style="color:var(--a)">${esc(c.name)} · ${esc(c.time)}</div><div class="sub">Director: ${esc(c.director||'—')} ${c.note?'· '+esc(c.note):''}</div></div><button class="btn am" data-a="x">Cerrar</button></div>`+items(c).map((i,n)=>{const s=song(i.sid);return s?`<div class="card p-4 mb-3 flex items-center gap-4"><div class="num" style="width:56px;height:56px;font-size:24px">${n+1}</div><div class="flex-1"><div class="text-3xl font-extrabold hd">${esc(s.n)}</div><div class="sub">${i.voz?'🎤 '+esc(i.voz):''} ${i.nota?'· '+esc(i.nota):''}</div></div><div class="mono text-4xl font-bold" style="color:var(--a)">${esc(tone(i.k||s.k))}</div></div>`:''}).join('');$('#ma').style.display='flex'}
+function wa(){const c=act();let t=`🎶 *Dispensario de Musica IPUC Los Olivos 2027*\n*${c.name}*\n📅 ${fd(c.date)} · ${c.time}\n👤 Director: ${c.director||'—'}\n${c.note?'📝 '+c.note+'\n':''}\n`;items(c).forEach((i,n)=>{const s=song(i.sid);if(s)t+=`${n+1}. ${s.n} — ${tone(i.k||s.k)}${i.voz?' · Voz: '+i.voz:''}${i.nota?' · '+i.nota:''}\n`});copy(t,'Resumen copiado para WhatsApp')}
+function copy(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(m,1)).catch(()=>prompt('Copia el texto:',t))}
+const close=()=>['#mp','#mc','#ma'].forEach(s=>$(s).style.display='none');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,E=b.dataset.e,c=act();
+if(a=='mode'){if(U.lead){U.lead=false;render()}else{$('#mp').style.display='flex';$('#pin').value='';$('#pin').focus()}}
+else if(a=='pin'){if($('#pin').value===PIN_LIDER){U.lead=true;close();render();toast('Modo Líder activo',1)}else toast('PIN incorrecto')}
+else if(a=='x'){close();render()}else if(a=='nt'){U.nt=v;ls('dpm_nt',v);render()}else if(a=='th'){ls('dpm_th',ls('dpm_th')=='light'?'dark':'light');render()}
+else if(a=='tab'){U.tab=v;render()}else if(a=='selc'){U.cid=v;render()}else if(a=='atril')atril();else if(a=='wa')wa();else if(a=='prt')print();
+else if(a=='lnk')copy(location.href.split('#')[0]+'#c-'+U.cid,'Enlace copiado');else if(a=='more'){U.lim+=150;render()}
+else if(!U.lead)return;
+else if(a=='newc')cform();else if(a=='editc')cform(c);else if(a=='delc'){if(confirm('¿Eliminar este culto?'))delCulto(c.id)}
+else if(a=='savec'){const n=$('#cn').value.trim();if(!n)return toast('Escribe el nombre del culto');const id=U.ec||'c'+Date.now();saveCulto({id,isNew:!U.ec,name:n,date:$('#cd').value,time:$('#ct').value,director:$('#cr').value.trim(),note:$('#co').value.trim()});U.cid=id;close()}
+else if(a=='add')addSong(v);
+else if(a=='rm'){if(confirm('¿Quitar esta canción del culto?'))patch(c.id,{['items.'+E]:DEL})}
+else if(a=='up'||a=='dn'){const L=items(c),i=L.findIndex(x=>x.e==E),j=a=='up'?i-1:i+1;if(j<0||j>=L.length)return;patch(c.id,{['items.'+L[i].e+'.pos']:L[j].pos,['items.'+L[j].e+'.pos']:L[i].pos})}
+else if(a=='save'){const n=$('#fn').value.trim();if(!n)return toast('Escribe el nombre');const o=U.ed?{...song(U.ed)}:{id:'u'+Date.now(),o:1e6+Date.now()%1e6};Object.assign(o,{n,a:$('#fa').value.trim(),k:$('#fk').value+' '+$('#fm').value,c:$('#fc').value});U.ed=null;saveSong(o).then(render)}
+else if(a=='edit'){U.ed=v;render();scrollTo(0,0)}else if(a=='cancel'){U.ed=null;render()}else if(a=='del'){if(confirm('¿Eliminar esta canción del catálogo?'))delSong(v)}else if(a=='seed')upSeed()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='q'){U.q=t.value;U.lim=150;lst()}else if(t.id=='who')ls('dpm_who',t.value)});
+document.addEventListener('change',e=>{const t=e.target,c=act();if(t.id=='hc'){U.cid=t.value;render()}else if(t.id=='ft'){U.ft=t.value;lst()}else if(t.id=='fcat'){U.f=t.value;lst()}
+else if(t.dataset.f&&U.lead)patch(c.id,{['items.'+t.dataset.e+'.'+t.dataset.f]:t.value.trim()});else if(t.dataset.a=='key'&&U.lead)patch(c.id,{['items.'+t.dataset.e+'.k']:t.value})});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('inl')&&U.dirty){U.dirty=0;setTimeout(render,50)}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='pin')document.querySelector('[data-a=pin]').click()});
+$('#who').value=ls('dpm_who')||'';render();initFB();
+</script></body></html>

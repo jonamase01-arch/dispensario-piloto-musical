@@ -999,4 +999,81 @@ document.addEventListener('change',e=>{const t=e.target,c=act();if(t.id=='hc'){U
 else if(t.dataset.f)patch(c.id,{['items.'+t.dataset.e+'.'+t.dataset.f]:t.value.trim()});});
 document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('inl')&&U.dirty){U.dirty=0;setTimeout(render,50)}});
 $('#who').value=ls('dpm_who')||'';render();initFB();
-</script></body></html>
+</script>
+<!-- Ventana de bienvenida y registro de acceso -->
+<div id="modal-registro-usuario" style="display:none; position:fixed; inset:0; background:rgba(11,15,25,0.96); z-index:9999; align-items:center; justify-content:center; padding:20px; font-family:sans-serif;">
+  <div style="background:#161E2E; border:1px solid #F59E0B; border-radius:16px; padding:24px; width:100%; max-width:360px; text-align:center; color:#FFFFFF; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
+    <div style="width:48px; height:48px; background:#F59E0B; color:#0B0F19; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; margin:0 auto 14px;">♪</div>
+    <h2 style="margin:0 0 8px; font-size:20px;">Dispensario Musical</h2>
+    <p style="margin:0 0 18px; font-size:14px; color:#94A3B8;">Escribe tu nombre y apellido para ingresar al repertorio:</p>
+    <input id="input-nombre-musico" type="text" placeholder="Ej. Carlos Pérez" style="width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid #334155; background:#0B0F19; color:#FFFFFF; font-size:15px; margin-bottom:14px; outline:none;">
+    <button id="btn-guardar-musico" style="width:100%; padding:12px; border:none; border-radius:10px; background:#F59E0B; color:#0B0F19; font-weight:bold; font-size:15px; cursor:pointer;">Entrar al Dispensario</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbw1ta-UleamAV4abJGwMwTR6Mb4q0X0nGOU5O-qXOWMlVDYKUOTWZp06HrERgxd4AVz/exec";
+  const CLAVE_STORAGE = "dispensario_musico_nombre";
+
+  function detectarDispositivo() {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) return "Android";
+    if (/iPad|iPhone|iPod/.test(ua)) return "iPhone / iPad";
+    if (/Windows/i.test(ua)) return "PC Windows";
+    if (/Mac/i.test(ua)) return "Mac";
+    return "Otro navegador";
+  }
+
+  function registrarIngresoEnSheets(nombre) {
+    if (!URL_GOOGLE_SHEETS || URL_GOOGLE_SHEETS.includes("PEGA_AQUI")) return;
+    fetch(URL_GOOGLE_SHEETS, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        nombre: nombre,
+        dispositivo: detectarDispositivo()
+      })
+    }).catch(() => {});
+  }
+
+  function sincronizarNombreEnApp(nombre) {
+    localStorage.setItem("dpm_who", nombre);
+    const campoWho = document.getElementById("who");
+    if (campoWho) campoWho.value = nombre;
+  }
+
+  function iniciarRegistro() {
+    const nombreGuardado = localStorage.getItem(CLAVE_STORAGE);
+    const modal = document.getElementById("modal-registro-usuario");
+    const input = document.getElementById("input-nombre-musico");
+    const boton = document.getElementById("btn-guardar-musico");
+
+    if (nombreGuardado) {
+      sincronizarNombreEnApp(nombreGuardado);
+      registrarIngresoEnSheets(nombreGuardado);
+    } else {
+      modal.style.display = "flex";
+      boton.addEventListener("click", () => {
+        const nombre = input.value.trim();
+        if (nombre.length < 3) {
+          input.style.borderColor = "#EF4444";
+          return;
+        }
+        localStorage.setItem(CLAVE_STORAGE, nombre);
+        sincronizarNombreEnApp(nombre);
+        modal.style.display = "none";
+        registrarIngresoEnSheets(nombre);
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarRegistro);
+  } else {
+    iniciarRegistro();
+  }
+})();
+</script>
+</body></html>
